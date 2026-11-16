@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.vscode/
+.idea/
+.DS_Store
+*.log
+
+# daily.py verify 的临时目录、做题测试产生的临时文件
+.verify_tmp/
+_selfcheck/
+_tmp_files/
+_tmp_json/
+_tmp_todo/

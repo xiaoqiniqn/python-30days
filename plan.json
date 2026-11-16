@@ -1,0 +1,39 @@
+{
+  "course": "Python 30 天训练营",
+  "days": [
+    { "day": 1,  "title": "打印与字符串",   "level": 1, "stage": "起步",     "skill": "print / f-string / 字符串拼接" },
+    { "day": 2,  "title": "变量与数字",     "level": 1, "stage": "起步",     "skill": "int / float / 算术 / round" },
+    { "day": 3,  "title": "类型转换",       "level": 1, "stage": "起步",     "skill": "int() / str() / 数据清洗" },
+    { "day": 4,  "title": "条件判断",       "level": 1, "stage": "起步",     "skill": "if / elif / else / 边界" },
+    { "day": 5,  "title": "布尔与逻辑",     "level": 2, "stage": "起步",     "skill": "and / or / not / 真值" },
+    { "day": 6,  "title": "阶段复习",       "level": 2, "stage": "起步",     "skill": "综合运用 1-5 天" },
+
+    { "day": 7,  "title": "for 与 range",   "level": 2, "stage": "流程控制", "skill": "for / range / 累加" },
+    { "day": 8,  "title": "while 循环",     "level": 2, "stage": "流程控制", "skill": "while / break / continue" },
+    { "day": 9,  "title": "嵌套循环",       "level": 3, "stage": "流程控制", "skill": "双重 for / 图案与表格" },
+    { "day": 10, "title": "字符串方法",     "level": 2, "stage": "流程控制", "skill": "strip / split / join / replace" },
+    { "day": 11, "title": "列表基础",       "level": 2, "stage": "流程控制", "skill": "索引 / 切片 / append / 查找" },
+    { "day": 12, "title": "阶段复习",       "level": 3, "stage": "流程控制", "skill": "综合运用 7-11 天" },
+
+    { "day": 13, "title": "推导式与排序",   "level": 3, "stage": "数据与函数", "skill": "列表推导 / sorted / key" },
+    { "day": 14, "title": "字典基础",       "level": 3, "stage": "数据与函数", "skill": "dict / get / items / 计数" },
+    { "day": 15, "title": "字典进阶",       "level": 3, "stage": "数据与函数", "skill": "嵌套字典 / 分组 / 排序取前 N" },
+    { "day": 16, "title": "集合与元组",     "level": 3, "stage": "数据与函数", "skill": "set / 去重 / 交集 / 解包" },
+    { "day": 17, "title": "函数与参数",     "level": 4, "stage": "数据与函数", "skill": "def / 默认参数 / *args / 闭包" },
+    { "day": 18, "title": "异常处理",       "level": 4, "stage": "数据与函数", "skill": "try / except / else / finally" },
+
+    { "day": 19, "title": "文件读写",       "level": 4, "stage": "工程",      "skill": "open / with / 逐行处理" },
+    { "day": 20, "title": "标准库",         "level": 4, "stage": "工程",      "skill": "random / datetime / 可复现随机" },
+    { "day": 21, "title": "生成器",         "level": 4, "stage": "工程",      "skill": "yield / 惰性计算 / islice" },
+    { "day": 22, "title": "命令行参数",     "level": 4, "stage": "工程",      "skill": "argparse / main(argv)" },
+    { "day": 23, "title": "JSON 与配置",    "level": 4, "stage": "工程",      "skill": "json / 读写配置 / 合并" },
+    { "day": 24, "title": "阶段复习",       "level": 4, "stage": "工程",      "skill": "综合运用 19-23 天" },
+
+    { "day": 25, "title": "类与对象",       "level": 5, "stage": "面向对象",  "skill": "class / self / 封装" },
+    { "day": 26, "title": "魔法方法",       "level": 5, "stage": "面向对象",  "skill": "__init__ / __str__ / __eq__" },
+    { "day": 27, "title": "继承与多态",     "level": 5, "stage": "面向对象",  "skill": "继承 / 重写 / super()" },
+    { "day": 28, "title": "dataclass",      "level": 5, "stage": "面向对象",  "skill": "@dataclass / 类型注解" },
+    { "day": 29, "title": "测试与修 bug",   "level": 5, "stage": "面向对象",  "skill": "unittest / 边界用例 / 调试" },
+    { "day": 30, "title": "毕业项目",       "level": 5, "stage": "面向对象",  "skill": "综合：命令行待办清单" }
+  ]
+}

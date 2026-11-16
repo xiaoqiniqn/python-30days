@@ -1,0 +1,59 @@
+name: 每日 04:00 解锁新一天
+
+on:
+  schedule:
+    # GitHub Actions 用 UTC。20:00 UTC = 次日 04:00 北京时间
+    - cron: "0 20 * * *"
+  workflow_dispatch:
+    inputs:
+      day:
+        description: "手动指定解锁第几天（留空 = 自动解锁下一天）"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-unlock
+  cancel-in-progress: false
+
+jobs:
+  unlock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: 自检题库（参考答案必须全部通过）
+        run: python daily.py verify
+
+      - name: 解锁当天内容
+        run: |
+          if [ -n "${{ inputs.day }}" ]; then
+            python daily.py publish --day "${{ inputs.day }}"
+          else
+            python daily.py publish
+          fi
+
+      - name: 写入进度摘要
+        run: python daily.py status --github-summary
+
+      - name: 提交并推送
+        run: |
+          git config user.name "daily-bot"
+          git config user.email "daily-bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "今天没有变化（可能已全部解锁），跳过提交。"
+            exit 0
+          fi
+          DAY=$(python -c "import json;print(json.load(open('progress.json'))['current_day'])")
+          git commit -m "chore: 解锁 Day $(printf '%02d' "$DAY")（$(TZ=Asia/Shanghai date +%F) 04:00）"
+          git push
