@@ -22,7 +22,9 @@ import os
 import shutil
 import subprocess
 import sys
+import unicodedata
 import tempfile
+import unicodedata
 from datetime import datetime
 from pathlib import Path
 
@@ -321,6 +323,15 @@ def bar(ratio: float, width: int = 24) -> str:
     return "█" * filled + "░" * (width - filled)
 
 
+def _display_width(text: str) -> int:
+    """中文在终端里占 2 列，按显示宽度算才排得齐。"""
+    return sum(2 if unicodedata.east_asian_width(ch) in "WF" else 1 for ch in text)
+
+
+def _pad(text: str, width: int) -> str:
+    return text + " " * max(0, width - _display_width(text))
+
+
 def status(github_summary: bool = False) -> int:
     state = load_state()
     total = total_days()
@@ -360,13 +371,17 @@ def roadmap() -> int:
     done_set = set(state["done"])
     unlocked = set(state["unlocked"])
     current = state["current_day"]
-    print(f"\n{'天':<4}{'难度':<8}{'阶段':<8}{'主题':<22}技能")
+    print(_pad("", 4) + _pad("难度", 12) + _pad("阶段", 12) + _pad("主题", 18) + "技能")
     print("-" * 78)
     for d in plan_days():
         n = d["day"]
         flag = "v" if n in done_set else (">" if n == current else ("." if n in unlocked else " "))
         print(
-            f"{flag}{n:<3}{STARS.get(d['level'], ''):<8}{d['stage']:<8}{d['title']:<22}{d['skill']}"
+            _pad(f"{flag}{n}", 4)
+            + _pad(STARS.get(d["level"], ""), 12)
+            + _pad(d["stage"], 12)
+            + _pad(d["title"], 18)
+            + d["skill"]
         )
     print("-" * 78)
     print("v 已完成   > 当前   . 已解锁   空格 未解锁\n")
