@@ -47,7 +47,9 @@ python-30days/
 │   └── day_001/
 │       ├── README.md / exercise.py / test_exercise.py
 │       └── solution.py        # 参考答案（藏起来，别提前看）
-└── .github/workflows/daily.yml   # 每天 04:00 的定时任务
+└── .github/workflows/
+    ├── daily.yml       # 每天 04:00（UTC 20:00）自动解锁并提交
+    └── ci.yml          # 每次 push 都用参考答案自检题库
 ```
 
 `days/` 是给你写的，`content/` 是题库本身。解锁只是把 `content/day_XXX` 里的

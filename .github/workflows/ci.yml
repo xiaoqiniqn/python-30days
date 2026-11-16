@@ -1,0 +1,31 @@
+name: 题库自检
+
+# 每次 push 都跑一遍：确保 30 天的参考答案都能通过测试、题库不缺文件。
+# 你做题时的 exercise.py 故意是没过测试的，所以这里不跑 days/，只跑 content/。
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: 语法检查
+        run: python -m py_compile daily.py
+
+      - name: 用参考答案跑一遍全部题目
+        run: python daily.py verify

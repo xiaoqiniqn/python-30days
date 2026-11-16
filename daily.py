@@ -280,6 +280,15 @@ def verify() -> int:
             src = CONTENT / f"day_{n:03d}"
             work = tmp / f"day_{n:03d}"
             work.mkdir(parents=True, exist_ok=True)
+            missing = [
+                name
+                for name in ("README.md", "exercise.py", "test_exercise.py", "solution.py")
+                if not (src / name).exists()
+            ]
+            if missing:
+                bad.append(f"day_{n:03d}")
+                print(f"[FAIL] day_{n:03d} 缺文件：{', '.join(missing)}")
+                continue
             shutil.copyfile(src / "test_exercise.py", work / "test_exercise.py")
             shutil.copyfile(src / "solution.py", work / "exercise.py")
             proc = subprocess.run(
