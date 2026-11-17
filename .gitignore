@@ -13,3 +13,6 @@ _selfcheck/
 _tmp_files/
 _tmp_json/
 _tmp_todo/
+
+# 走本机代理时用的 CA 包（只对本机有意义）
+.certs/
