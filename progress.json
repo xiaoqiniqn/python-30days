@@ -1,9 +1,10 @@
 {
-  "current_day": 2,
+  "current_day": 3,
   "unlocked": [
     1,
-    2
+    2,
+    3
   ],
   "done": [],
-  "updated_at": "2026-11-18 01:54:35"
+  "updated_at": "2026-11-19 01:32:38"
 }
